@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>မဲစာရင်း Admin စီမံခန့်ခွဲမှု (Admin App)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #0f172a;
+            --accent: #2563eb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 85px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 13px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            gap: 8px;
+        }
+
+        .header h1 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .btn-head {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            position: sticky;
+            top: 48px;
+            z-index: 99;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 9px 2px;
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--muted);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            line-height: 1.35;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 14px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            background: #ffffff;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 11px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-sm {
+            padding: 4px 7px;
+            border-radius: 5px;
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-output-box {
+            background: #eff6ff;
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+            padding: 11px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .win-highlight {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 1px solid #93c5fd;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .win-box {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .win-num {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .closed-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .closed-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .chip-del {
+            border: none;
+            background: #fca5a5;
+            color: #7f1d1d;
+            border-radius: 4px;
+            padding: 0 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .comm-bar {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 11px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 13px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .stat-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+        .stat-val { font-size: 15px; font-weight: 700; color: var(--text); }
+
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th, td { padding: 9px 6px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background-color: #f8fafc; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-active { background: #dcfce7; color: #15803d; }
+        .badge-blocked { background: #fee2e2; color: #b91c1c; }
+        .badge-user { background: #e0e7ff; color: var(--primary); }
+        .badge-am { background: #fef3c7; color: #b45309; }
+        .badge-pm { background: #e0f2fe; color: #0369a1; }
+        .badge-win { background: #dcfce7; color: #15803d; }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🛡️ မဲစာရင်း Admin စီမံခန့်ခွဲမှု</h1>
+        <button class="btn-head" onclick="clearAllAdminData()">စာရင်းအသစ်စရန်</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab1', this)">၁။ ပေါက်/ပိတ်<br>ဂဏန်း</button>
+        <button class="tab-btn" onclick="switchTab('tab2', this)">၂။ User &<br>AUTH Code</button>
+        <button class="tab-btn" onclick="switchTab('tab3', this)">၃။ Data Sync<br>(LTRY-...)</button>
+        <button class="tab-btn" onclick="switchTab('tab4', this)">၄။ ပေါက်ဖိုး &<br>ရှင်းတမ်း</button>
+    </div>
+
+    <!-- ==================== TAB 1: WINNING & CLOSED NUMBERS ==================== -->
+    <div id="tab1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">မနက်ပိုင်း / ညနေပိုင်း ပေါက်ဂဏန်း ရိုက်ထည့်ရန်</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ရက်စွဲ</label>
+                    <input type="date" id="win_date" onchange="renderWinningSection()">
+                </div>
+                <div class="form-group">
+                    <label>အချိန်ပိုင်း</label>
+                    <select id="win_session" onchange="renderWinningSection()">
+                        <option value="AM">မနက်ပိုင်း (AM)</option>
+                        <option value="PM">ညနေပိုင်း (PM)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ပေါက်ဂဏန်း (၂ လုံး)</label>
+                    <input type="text" id="win_number" maxlength="2" placeholder="ဥပမာ - 45">
+                </div>
+                <div class="form-group">
+                    <label>လျော်ကြေး အဆ (ဥပမာ - 80)</label>
+                    <input type="number" id="win_multiplier" value="80" min="1">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="saveWinningNumber()">🏆 ပေါက်ဂဏန်း သိမ်းမည်</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🚫 ပိတ်ဂဏန်းများ သတ်မှတ်ရန်</div>
+            <div class="form-group">
+                <label>ပိတ်ဂဏန်းများ ထည့်ရန် (ကော်မာ သို့မဟုတ် Space ခြား၍ ရိုက်နိုင်သည် - ဥပမာ: 00, 11, 22, 99)</label>
+                <input type="text" id="closed_numbers_input" placeholder="ဥပမာ - 00, 11, 22, 55, 99">
+            </div>
+            <button class="btn-primary" style="background:var(--danger);" onclick="saveClosedNumbers()">🚫 ပိတ်ဂဏန်းများ သိမ်းမည်</button>
+
+            <div style="margin-top:12px;">
+                <label>လက်ရှိ ရက်စွဲနှင့် အချိန်ပိုင်းအလိုက် ပိတ်ဂဏန်းစာရင်း:</label>
+                <div id="closed_chips_container" class="closed-chips"></div>
+            </div>
+        </div>
+
+        <div class="win-highlight">
+            <div class="win-box">
+                <div style="font-size:11.5px; color:var(--muted); font-weight:600;">မနက်ပိုင်း ပေါက်ဂဏန်း</div>
+                <div id="display_am_win" class="win-num">--</div>
+                <div id="display_am_sub" style="font-size:11px; color:var(--muted);">စာရင်းမရှိသေးပါ</div>
+            </div>
+            <div class="win-box">
+                <div style="font-size:11.5px; color:var(--muted); font-weight:600;">ညနေပိုင်း ပေါက်ဂဏန်း</div>
+                <div id="display_pm_win" class="win-num">--</div>
+                <div id="display_pm_sub" style="font-size:11px; color:var(--muted);">စာရင်းမရှိသေးပါ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>သိမ်းဆည်းထားသော ပေါက်ဂဏန်း မှတ်တမ်းများ</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ရက်စွဲ / ပိုင်း</th>
+                            <th class="text-center">ပေါက်ဂဏန်း</th>
+                            <th class="text-right">လျော်ဆ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="win_history_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: USER & AUTH CODE ==================== -->
+    <div id="tab2" class="tab-content">
+        <div class="card">
+            <div class="card-title">User အသစ်ထည့်ရန် / AUTH Code ထုတ်ရန်</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" id="new_user_id" placeholder="ဥပမာ - USER01">
+                </div>
+                <div class="form-group">
+                    <label>Permission အခြေအနေ</label>
+                    <select id="new_user_status">
+                        <option value="ACTIVE">ခွင့်ပြု (ACTIVE)</option>
+                        <option value="BLOCKED">ပိတ်ထား (BLOCKED)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="new_username" placeholder="ဥပမာ - agent01">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" id="new_password" placeholder="ဥပမာ - 123456">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="createOrUpdateUser()">🔑 User သိမ်းပြီး AUTH Code ထုတ်မည်</button>
+
+            <div id="auth_output_box" class="auth-output-box">
+                <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">
+                    ထွက်လာသော AUTH Code (User App ထဲသို့ ထည့်သွင်းရန်):
+                </div>
+                <textarea id="generated_auth_code" rows="3" readonly style="font-size:11px; font-family:monospace; background:white;"></textarea>
+                <button class="btn-sm" style="background:var(--success); color:white; padding:6px 12px; margin-top:8px;" onclick="copyAuthCode()">
+                    📋 AUTH Code Copy ကူးမည်
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>User စာရင်း နှင့် Permission ထိန်းချုပ်မှု</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User / Login</th>
+                            <th>Permission</th>
+                            <th class="text-right">ထိန်းချုပ်မှု</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: SYNC DATA ==================== -->
+    <div id="tab3" class="tab-content">
+        <div class="card">
+            <div class="card-title">User App မှ ပို့သော Sync Code (LTRY-...) သွင်းရန်</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>စာရင်းသက်ဆိုင်သည့် အချိန်ပိုင်း</label>
+                    <select id="sync_session_default">
+                        <option value="AM">မနက်ပိုင်း (AM)</option>
+                        <option value="PM">ညနေပိုင်း (PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>စာရင်းရက်စွဲ</label>
+                    <input type="date" id="sync_date_default">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>LTRY-... Sync Code ကို Paste ထည့်ပါ</label>
+                <textarea id="sync_input_box" rows="4" placeholder="LTRY-... Code ကို ဒီမှာ ထည့်သွင်းပါ..." style="font-size:11px; font-family:monospace;"></textarea>
+            </div>
+            <button class="btn-primary" style="background:var(--success);" onclick="importSyncCode()">📥 စာရင်း ပေါင်းစပ်သွင်းမည်</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>Sync ဝင်ထားသော User မှတ်တမ်းများ</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User / ပိုင်း</th>
+                            <th>Sync ဝင်ချိန်</th>
+                            <th class="text-right">စာရင်း / ထိုးငွေ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="sync_logs_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: WINNERS & COMBINED REPORT ==================== -->
+    <div id="tab4" class="tab-content">
+        <div class="comm-bar">
+            <div>
+                <label for="rep_date" style="margin:0; font-size:11px;">ရက်စွဲ</label>
+                <input type="date" id="rep_date" onchange="renderCombinedReport()" style="padding:6px 8px; font-size:12.5px; background:white;">
+            </div>
+            <div>
+                <label for="rep_session" style="margin:0; font-size:11px;">အချိန်ပိုင်း</label>
+                <select id="rep_session" onchange="renderCombinedReport()" style="padding:6px 8px; font-size:12.5px; background:white;">
+                    <option value="ALL">မနက် + ညနေ အားလုံး</option>
+                    <option value="AM">မနက်ပိုင်း (AM)</option>
+                    <option value="PM">ညနေပိုင်း (PM)</option>
+                </select>
+            </div>
+            <div>
+                <label for="adm_comm_rate" style="margin:0; font-size:11px;">ကော်မရှင် (%)</label>
+                <input type="number" id="adm_comm_rate" step="0.1" min="0" max="100" oninput="onCommissionRateChange()"
+                    style="width:78px; padding:6px 8px; font-size:12.5px; font-weight:700; text-align:right; background:white;">
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">စုစုပေါင်း ထိုးငွေ</div>
+                <div class="stat-val" id="adm_total_sales">0 ကျပ်</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--accent);">
+                <div class="stat-label">ကော်မရှင် (<span id="adm_comm_label">10</span>%)</div>
+                <div class="stat-val" style="color:var(--accent);" id="adm_total_comm">0 ကျပ်</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--danger);">
+                <div class="stat-label">စုစုပေါင်း ပေါက်ဖိုး / လျော်ကြေး</div>
+                <div class="stat-val" style="color:var(--danger);" id="adm_total_prize">0 ကျပ်</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success);">
+                <div class="stat-label">အသားတင် အမြတ် / အရှုံး</div>
+                <div class="stat-val" id="adm_net_profit">0 ကျပ်</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>ဘယ် User က ဘယ်လောက်ဖိုး ပေါက်သလဲ</span>
+                <span style="font-size:11.5px; color:var(--danger);">ပိတ်ဂဏန်းထိုး: <b id="adm_closed_hits_total">0</b> ကျပ်</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User / ပိုင်း</th>
+                            <th class="text-center">ပေါက်ဂဏန်း</th>
+                            <th class="text-right">ပေါက်ဖိုး (ထိုးငွေ)</th>
+                            <th class="text-right">လျော်ကြေး</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adm_winners_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>User အလိုက် ရောင်းအားနှင့် အသားတင် ရှင်းတမ်း</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th class="text-right">ထိုးငွေ</th>
+                            <th class="text-right">လျော်ကြေး</th>
+                            <th class="text-right">အသားတင်</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adm_user_summary_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminUsers = JSON.parse(localStorage.getItem('lottery_admin_users_v1')) || [
+            { userId: 'USER01', username: 'user01', password: '123', status: 'ACTIVE' }
+        ];
+        let syncedBatches = JSON.parse(localStorage.getItem('lottery_synced_batches_v2')) || [];
+        let winningNumbers = JSON.parse(localStorage.getItem('lottery_win_numbers_v1')) || [];
+        let closedNumbersMap = JSON.parse(localStorage.getItem('lottery_closed_numbers_v1')) || {};
+        let commissionRate = parseFloat(localStorage.getItem('lottery_admin_comm_rate_v1'));
+        if (isNaN(commissionRate)) commissionRate = 10;
+
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('win_date').value = today;
+            document.getElementById('sync_date_default').value = today;
+            document.getElementById('rep_date').value = today;
+            document.getElementById('adm_comm_rate').value = commissionRate;
+            renderAll();
+        };
+
+        function switchTab(tabId, btnEl) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnEl.classList.add('active');
+            renderAll();
+        }
+
+        function formatNum(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function encodeBase64Unicode(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function decodeBase64Unicode(str) {
+            return decodeURIComponent(escape(atob(str)));
+        }
+
+        function saveAdminStorage() {
+            localStorage.setItem('lottery_admin_users_v1', JSON.stringify(adminUsers));
+            localStorage.setItem('lottery_synced_batches_v2', JSON.stringify(syncedBatches));
+            localStorage.setItem('lottery_win_numbers_v1', JSON.stringify(winningNumbers));
+            localStorage.setItem('lottery_closed_numbers_v1', JSON.stringify(closedNumbersMap));
+            localStorage.setItem('lottery_admin_comm_rate_v1', String(commissionRate));
+        }
+
+        function getSessionBadge(session) {
+            return session === 'AM'
+                ? '<span class="badge badge-am">မနက် (AM)</span>'
+                : '<span class="badge badge-pm">ညနေ (PM)</span>';
+        }
+
+        function getClosedKey(date, session) {
+            return `${date}_${session}`;
+        }
+
+        function getClosedList(date, session) {
+            const list = closedNumbersMap[getClosedKey(date, session)];
+            return Array.isArray(list) ? list : [];
+        }
+
+        // ==================== WINNING & CLOSED NUMBERS ====================
+        function saveWinningNumber() {
+            const date = document.getElementById('win_date').value;
+            const session = document.getElementById('win_session').value;
+            const numRaw = document.getElementById('win_number').value.trim();
+            const multiplier = Math.max(1, parseFloat(document.getElementById('win_multiplier').value) || 80);
+
+            if (!date || !/^\d{1,2}$/.test(numRaw)) {
+                alert("ရက်စွဲ နှင့် ၂ လုံး ပေါက်ဂဏန်း (ဥပမာ - 45) မှန်ကန်စွာ ထည့်သွင်းပါ။");
+                return;
+            }
+
+            const number = numRaw.padStart(2, '0');
+            const idx = winningNumbers.findIndex(w => w.date === date && w.session === session);
+            const record = {
+                id: idx >= 0 ? winningNumbers[idx].id : 'WIN_' + Date.now(),
+                date,
+                session,
+                number,
+                multiplier
+            };
+
+            if (idx >= 0) {
+                winningNumbers[idx] = record;
+            } else {
+                winningNumbers.unshift(record);
+            }
+
+            saveAdminStorage();
+            document.getElementById('win_number').value = '';
+            renderAll();
+            alert(`✅ ${date} (${session === 'AM' ? 'မနက်ပိုင်း' : 'ညနေပိုင်း'}) ပေါက်ဂဏန်း "${number}" သိမ်းဆည်းပြီးပါပြီ။`);
+        }
+
+        function saveClosedNumbers() {
+            const date = document.getElementById('win_date').value;
+            const session = document.getElementById('win_session').value;
+            const raw = document.getElementById('closed_numbers_input').value.trim();
+
+            if (!date) {
+                alert("ရက်စွဲ ရွေးချယ်ပါ။");
+                return;
+            }
+
+            const tokens = raw.split(/[\s,]+/).map(t => t.trim()).filter(Boolean);
+            const validNums = tokens
+                .filter(t => /^\d{1,2}$/.test(t))
+                .map(t => t.padStart(2, '0'));
+
+            if (validNums.length === 0) {
+                alert("၂ လုံး ပိတ်ဂဏန်းများ (ဥပမာ - 00, 11, 22) မှန်ကန်စွာ ရိုက်ထည့်ပါ။");
+                return;
+            }
+
+            const key = getClosedKey(date, session);
+            const merged = Array.from(new Set([...(closedNumbersMap[key] || []), ...validNums]));
+            closedNumbersMap[key] = merged;
+
+            saveAdminStorage();
+            document.getElementById('closed_numbers_input').value = '';
+            renderClosedChips();
+            renderCombinedReport();
+            alert(`🚫 ${date} (${session === 'AM' ? 'မနက်ပိုင်း' : 'ညနေပိုင်း'}) ပိတ်ဂဏန်း ${validNums.join(', ')} သိမ်းဆည်းပြီးပါပြီ။`);
+        }
+
+        function removeClosedNumber(num) {
+            const date = document.getElementById('win_date').value;
+            const session = document.getElementById('win_session').value;
+            const key = getClosedKey(date, session);
+            closedNumbersMap[key] = (closedNumbersMap[key] || []).filter(n => n !== num);
+            saveAdminStorage();
+            renderClosedChips();
+            renderCombinedReport();
+        }
+
+        function renderClosedChips() {
+            const date = document.getElementById('win_date').value;
+            const session = document.getElementById('win_session').value;
+            const list = getClosedList(date, session);
+            const container = document.getElementById('closed_chips_container');
+
+            if (list.length === 0) {
+                container.innerHTML = '<span style="font-size:12px; color:var(--muted);">ပိတ်ဂဏန်း မရှိသေးပါ</span>';
+                return;
+            }
+
+            container.innerHTML = list.map(n => `
+                <span class="closed-chip">
+                    ${n}
+                    <button class="chip-del" onclick="removeClosedNumber('${n}')" title="ဖျက်ရန်">✕</button>
+                </span>
+            `).join('');
+        }
+
+        function deleteWinningRecord(id) {
+            if (!confirm("ဤပေါက်ဂဏန်း မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+            winningNumbers = winningNumbers.filter(w => w.id !== id);
+            saveAdminStorage();
+            renderAll();
+        }
+
+        function renderWinningSection() {
+            const selectedDate = document.getElementById('win_date').value;
+            const amRec = winningNumbers.find(w => w.date === selectedDate && w.session === 'AM');
+            const pmRec = winningNumbers.find(w => w.date === selectedDate && w.session === 'PM');
+
+            document.getElementById('display_am_win').innerText = amRec ? amRec.number : '--';
+            document.getElementById('display_am_sub').innerText = amRec
+                ? `${selectedDate} | လျော်ဆ: ${amRec.multiplier} ဆ`
+                : `${selectedDate} စာရင်းမရှိသေးပါ`;
+
+            document.getElementById('display_pm_win').innerText = pmRec ? pmRec.number : '--';
+            document.getElementById('display_pm_sub').innerText = pmRec
+                ? `${selectedDate} | လျော်ဆ: ${pmRec.multiplier} ဆ`
+                : `${selectedDate} စာရင်းမရှိသေးပါ`;
+
+            renderClosedChips();
+
+            const tbody = document.getElementById('win_history_tbody');
+            if (winningNumbers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">ပေါက်ဂဏန်း မှတ်တမ်း မရှိသေးပါ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = winningNumbers.map(w => `
+                <tr>
+                    <td><strong>${w.date}</strong> ${getSessionBadge(w.session)}</td>
+                    <td class="text-center"><span class="badge badge-win" style="font-size:13px;">${w.number}</span></td>
+                    <td class="text-right"><strong>${w.multiplier} ဆ</strong></td>
+                    <td class="text-right">
+                        <button class="btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="deleteWinningRecord('${w.id}')">ဖျက်</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== USER & AUTH CODE ====================
+        function onCommissionRateChange() {
+            const val = parseFloat(document.getElementById('adm_comm_rate').value);
+            commissionRate = isNaN(val) ? 0 : Math.max(0, val);
+            saveAdminStorage();
+            renderCombinedReport();
+        }
+
+        function buildAuthCodeForUser(userObj) {
+            const payload = {
+                userId: userObj.userId,
+                username: userObj.username,
+                password: userObj.password,
+                status: userObj.status,
+                issuedAt: new Date().toISOString()
+            };
+            return 'AUTH-' + encodeBase64Unicode(JSON.stringify(payload));
+        }
+
+        function displayAuthCode(code) {
+            document.getElementById('generated_auth_code').value = code;
+            document.getElementById('auth_output_box').style.display = 'block';
+        }
+
+        function createOrUpdateUser() {
+            const userId = document.getElementById('new_user_id').value.trim().toUpperCase();
+            const username = document.getElementById('new_username').value.trim();
+            const password = document.getElementById('new_password').value.trim();
+            const status = document.getElementById('new_user_status').value;
+
+            if (!userId || !username || !password) {
+                alert("User ID၊ Username နှင့် Password ပြည့်စုံစွာ ဖြည့်သွင်းပါ။");
+                return;
+            }
+
+            const existingIdx = adminUsers.findIndex(u => u.userId === userId);
+            const userObj = { userId, username, password, status };
+
+            if (existingIdx >= 0) {
+                adminUsers[existingIdx] = userObj;
+            } else {
+                adminUsers.push(userObj);
+            }
+
+            saveAdminStorage();
+            renderUsersTable();
+            displayAuthCode(buildAuthCodeForUser(userObj));
+        }
+
+        function toggleUserPermission(userId) {
+            const u = adminUsers.find(item => item.userId === userId);
+            if (!u) return;
+            u.status = (u.status === 'BLOCKED') ? 'ACTIVE' : 'BLOCKED';
+            saveAdminStorage();
+            renderUsersTable();
+
+            const authCode = buildAuthCodeForUser(u);
+            displayAuthCode(authCode);
+            alert(
+                u.status === 'BLOCKED'
+                    ? `⛔ ${u.userId} ကို BLOCKED ပြောင်းလဲလိုက်ပါပြီ။ ထွက်လာသော AUTH Code အသစ်ကို User App ထဲ ထည့်ပေးပါ။`
+                    : `✅ ${u.userId} ကို ACTIVE ပြန်ဖွင့်လိုက်ပါပြီ။ ထွက်လာသော AUTH Code အသစ်ကို User App ထဲ ထည့်ပေးပါ။`
+            );
+        }
+
+        function issueCodeForExisting(userId) {
+            const u = adminUsers.find(item => item.userId === userId);
+            if (!u) return;
+            displayAuthCode(buildAuthCodeForUser(u));
+        }
+
+        function copyAuthCode() {
+            const box = document.getElementById('generated_auth_code');
+            box.select();
+            navigator.clipboard?.writeText(box.value);
+            alert("✅ AUTH Code ကို Copy ကူးပြီးပါပြီ။");
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('users_tbody');
+            if (adminUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-state">User မရှိသေးပါ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = adminUsers.map(u => {
+                const isBlocked = u.status === 'BLOCKED';
+                return `
+                    <tr>
+                        <td>
+                            <span class="badge badge-user">${u.userId}</span><br>
+                            <strong>${u.username}</strong> <small style="color:var(--muted);">/ ${u.password}</small>
+                        </td>
+                        <td>
+                            <span class="badge ${isBlocked ? 'badge-blocked' : 'badge-active'}">
+                                ${isBlocked ? 'ပိတ်ထား (BLOCKED)' : 'ခွင့်ပြု (ACTIVE)'}
+                            </span>
+                        </td>
+                        <td class="text-right" style="white-space:nowrap;">
+                            <button class="btn-sm" style="background:#e0e7ff; color:var(--primary);" onclick="issueCodeForExisting('${u.userId}')">Code</button>
+                            <button class="btn-sm" style="background:${isBlocked ? '#dcfce7' : '#fee2e2'}; color:${isBlocked ? '#15803d' : '#b91c1c'};" onclick="toggleUserPermission('${u.userId}')">
+                                ${isBlocked ? 'ဖွင့်မည်' : 'ပိတ်မည်'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== SYNC DATA ====================
+        function importSyncCode() {
+            const raw = document.getElementById('sync_input_box').value.trim();
+            const session = document.getElementById('sync_session_default').value;
+            const date = document.getElementById('sync_date_default').value;
+
+            if (!raw.startsWith('LTRY-')) {
+                alert("User App မှ ထွက်လာသော LTRY-... Sync Code ထည့်သွင်းပါ။");
+                return;
+            }
+
+            try {
+                const data = JSON.parse(decodeBase64Unicode(raw.slice(5)));
+                const entries = Array.isArray(data.entries) ? data.entries : [];
+                if (entries.length === 0) {
+                    alert("Sync Code ထဲတွင် ထိုးဂဏန်းစာရင်း မပါဝင်ပါ။");
+                    return;
+                }
+
+                const normalizedEntries = entries.map(e => ({
+                    number: String(e.number ?? e.num ?? '').trim().padStart(2, '0'),
+                    amount: Number(e.amount ?? e.total ?? 0) || 0,
+                    session: e.session || session,
+                    date: e.date || date
+                })).filter(e => e.number && e.amount > 0);
+
+                const totalSales = normalizedEntries.reduce((s, e) => s + e.amount, 0);
+                const closedSet = new Set(getClosedList(date, session));
+                const matchedClosed = normalizedEntries
+                    .map(e => e.number)
+                    .filter(n => closedSet.has(n));
+
+                syncedBatches.unshift({
+                    syncId: 'SYNC_' + Date.now(),
+                    userId: (data.userId || 'USER01').toUpperCase(),
+                    date,
+                    session,
+                    syncedAt: new Date().toLocaleString(),
+                    entryCount: normalizedEntries.length,
+                    totalSales,
+                    entries: normalizedEntries
+                });
+
+                saveAdminStorage();
+                document.getElementById('sync_input_box').value = '';
+                renderAll();
+
+                if (matchedClosed.length > 0) {
+                    alert(`⚠️ ${data.userId || 'USER01'} စာရင်း ပေါင်းစပ်ပြီးပါပြီ။ သတိပြုရန် - ပိတ်ဂဏန်း (${Array.from(new Set(matchedClosed)).join(', ')}) ပါဝင်နေပါသည်။`);
+                } else {
+                    alert(`✅ ${data.userId || 'USER01'} (${session === 'AM' ? 'မနက်ပိုင်း' : 'ညနေပိုင်း'}) စာရင်း ပေါင်းစပ်ပြီးပါပြီ။`);
+                }
+            } catch (e) {
+                alert("LTRY Code ဖတ်မရပါ။ အပြည့်အစုံ Copy ကူးထည့်ပါ။");
+            }
+        }
+
+        function deleteSyncBatch(syncId) {
+            if (!confirm("ဤ Sync မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+            syncedBatches = syncedBatches.filter(b => b.syncId !== syncId);
+            saveAdminStorage();
+            renderAll();
+        }
+
+        function renderSyncLogs() {
+            const tbody = document.getElementById('sync_logs_tbody');
+            if (syncedBatches.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Sync ဝင်ထားသော စာရင်း မရှိသေးပါ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = syncedBatches.map(b => `
+                <tr>
+                    <td>
+                        <span class="badge badge-user">${b.userId}</span>
+                        ${getSessionBadge(b.session || 'AM')}<br>
+                        <small style="color:var(--muted);">${b.date || '-'}</small>
+                    </td>
+                    <td><small style="color:var(--muted);">${b.syncedAt}</small></td>
+                    <td class="text-right">
+                        <strong>${formatNum(b.totalSales)}</strong><br>
+                        <small style="color:var(--muted);">${b.entryCount} ကွက်</small>
+                    </td>
+                    <td class="text-right">
+                        <button class="btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="deleteSyncBatch('${b.syncId}')">ဖျက်</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== WINNERS & COMBINED REPORT ====================
+        function renderCombinedReport() {
+            const dateFilter = document.getElementById('rep_date').value;
+            const sessionFilter = document.getElementById('rep_session').value;
+
+            const filteredBatches = syncedBatches.filter(b =>
+                (!dateFilter || b.date === dateFilter) &&
+                (sessionFilter === 'ALL' || (b.session || 'AM') === sessionFilter)
+            );
+
+            let grandSales = 0;
+            let grandPrize = 0;
+            let closedHitsTotal = 0;
+            const byUser = {};
+            const winnerRows = [];
+
+            filteredBatches.forEach(batch => {
+                const userId = batch.userId || 'USER01';
+                const batchSession = batch.session || 'AM';
+                const batchDate = batch.date || dateFilter;
+
+                if (!byUser[userId]) {
+                    byUser[userId] = { userId, sales: 0, prize: 0 };
+                }
+
+                (batch.entries || []).forEach(ent => {
+                    const entSession = ent.session || batchSession;
+                    const entDate = ent.date || batchDate;
+                    if (sessionFilter !== 'ALL' && entSession !== sessionFilter) return;
+
+                    const amt = Number(ent.amount) || 0;
+                    const num = String(ent.number).padStart(2, '0');
+                    grandSales += amt;
+                    byUser[userId].sales += amt;
+
+                    const closedList = getClosedList(entDate, entSession);
+                    if (closedList.includes(num)) {
+                        closedHitsTotal += amt;
+                    }
+
+                    const winRec = winningNumbers.find(w => w.date === entDate && w.session === entSession);
+                    if (winRec && num === winRec.number) {
+                        const payout = amt * (Number(winRec.multiplier) || 80);
+                        grandPrize += payout;
+                        byUser[userId].prize += payout;
+
+                        winnerRows.push({
+                            userId,
+                            session: entSession,
+                            number: winRec.number,
+                            hitAmount: amt,
+                            payout
+                        });
+                    }
+                });
+            });
+
+            const rateFactor = commissionRate / 100;
+            const commission = grandSales * rateFactor;
+            const netProfit = grandSales - commission - grandPrize;
+
+            document.getElementById('adm_comm_label').innerText = commissionRate;
+            document.getElementById('adm_total_sales').innerText = `${formatNum(grandSales)} ကျပ်`;
+            document.getElementById('adm_total_comm').innerText = `${formatNum(commission)} ကျပ်`;
+            document.getElementById('adm_total_prize').innerText = `${formatNum(grandPrize)} ကျပ်`;
+            document.getElementById('adm_closed_hits_total').innerText = formatNum(closedHitsTotal);
+
+            const netEl = document.getElementById('adm_net_profit');
+            netEl.innerText = `${formatNum(netProfit)} ကျပ်`;
+            netEl.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+
+            const winTbody = document.getElementById('adm_winners_tbody');
+            if (winnerRows.length === 0) {
+                winTbody.innerHTML = '<tr><td colspan="4" class="empty-state">ပေါက်ဂဏန်းနှင့် တိုက်ဆိုင်သော ခွင်/ဂဏန်း မရှိသေးပါ</td></tr>';
+            } else {
+                winTbody.innerHTML = winnerRows.map(w => `
+                    <tr>
+                        <td><span class="badge badge-user">${w.userId}</span> ${getSessionBadge(w.session)}</td>
+                        <td class="text-center"><span class="badge badge-win">${w.number}</span></td>
+                        <td class="text-right"><strong>${formatNum(w.hitAmount)}</strong></td>
+                        <td class="text-right" style="color:var(--danger); font-weight:700;">${formatNum(w.payout)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const userTbody = document.getElementById('adm_user_summary_tbody');
+            const userRows = Object.values(byUser);
+            if (userRows.length === 0) {
+                userTbody.innerHTML = '<tr><td colspan="4" class="empty-state">ရှင်းတမ်းပြရန် စာရင်း မရှိသေးပါ</td></tr>';
+                return;
+            }
+
+            userTbody.innerHTML = userRows.map(r => {
+                const userNet = r.sales - (r.sales * rateFactor) - r.prize;
+                return `
+                    <tr>
+                        <td><span class="badge badge-user">${r.userId}</span></td>
+                        <td class="text-right">${formatNum(r.sales)}</td>
+                        <td class="text-right" style="color:var(--danger);">${formatNum(r.prize)}</td>
+                        <td class="text-right" style="font-weight:700; color:${userNet >= 0 ? 'var(--success)' : 'var(--danger)'};">${formatNum(userNet)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function clearAllAdminData() {
+            if (!confirm("ပေါက်ဂဏန်း၊ ပိတ်ဂဏန်းနှင့် Sync ဝင်ထားသော ရှင်းတမ်းစာရင်းများ အားလုံးကို ဖျက်မှာ သေချာပါသလား?")) return;
+            syncedBatches = [];
+            winningNumbers = [];
+            closedNumbersMap = {};
+            saveAdminStorage();
+            renderAll();
+        }
+
+        function renderAll() {
+            renderWinningSection();
+            renderUsersTable();
+            renderSyncLogs();
+            renderCombinedReport();
+        }
+    </script>
+</body>
+</html>
